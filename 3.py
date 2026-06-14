@@ -1,6 +1,5 @@
 import heapq
 
-# Graph with edge costs
 graph = {
     'A': [('B', 1), ('C', 3)],
     'B': [('D', 3), ('E', 1)],
@@ -11,7 +10,6 @@ graph = {
     'G': []
 }
 
-# Heuristic values
 h = {
     'A': 5,
     'B': 4,
@@ -25,13 +23,11 @@ h = {
 def astar(start, goal):
     pq = []
     visited = set()
-    heapq.heappush(pq, (h[start], 0, start))    # (f, g, node)
+    heapq.heappush(pq, (h[start], 0, start))    
 
     while pq:
         f, g, node = heapq.heappop(pq)
-        # Actual cost (g) → Cost from Start → Current Node
-        # Heuristic cost (h) → Estimated cost from Current Node → Goal
-        # Total cost (f) → f = g + h
+        
         if node in visited:
             continue
 

@@ -1,19 +1,14 @@
 import pandas as pd
-
 from sklearn.model_selection import train_test_split
 from sklearn.naive_bayes import GaussianNB
 from sklearn.metrics import accuracy_score
 
-# Load dataset
 data = pd.read_csv("titanic.csv")
 
-# Keep useful columns
 data = data[['Pclass', 'Sex', 'Age', 'Fare', 'Survived']]
 
-# Handle missing values
 data['Age'].fillna(data['Age'].mean(), inplace=True)
 
-# Convert Male/Female to 0/1
 data['Sex'] = data['Sex'].map({
     'male': 0,
     'female': 1
@@ -22,7 +17,6 @@ data['Sex'] = data['Sex'].map({
 X = data.drop('Survived', axis=1)
 y = data['Survived']
 
-# ---------- 90-10 ----------
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.1, random_state=42
 )

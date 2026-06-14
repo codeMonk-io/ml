@@ -1,4 +1,3 @@
-# Perceptron Function
 def perceptron(x1, x2, w1, w2, threshold):
     net = x1*w1 + x2*w2
     if net >= threshold:
@@ -6,9 +5,7 @@ def perceptron(x1, x2, w1, w2, threshold):
     else:
         return 0
 
-# Input combinations
-inputs = [ (0,0), (0,1), (1,0), (1,1)
-]
+inputs = [ (0,0), (0,1), (1,0), (1,1) ]
 
 print("AND Gate")
 for x1, x2 in inputs:

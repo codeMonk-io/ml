@@ -29,23 +29,3 @@ def alphabeta(depth, node, alpha, beta, isMax, values):
 values = [3, 5, 2, 9, 12, 5, 23, 23]
 result = alphabeta( 0 , 0,float('-inf'),float('inf'),True, values )
 print("Optimal Value:", result)
-
-#######################################################################
-
-import matplotlib.pyplot as plt
-import numpy as np
-
-# Generate sample n-dimensional data
-data = np.random.randn(100, 4)   # 100 samples, 4 features
-
-# Create box plot
-plt.boxplot(data)
-
-# Labels for each feature
-plt.xticks([1, 2, 3, 4], ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'])
-
-plt.title("Box Plot of N-Dimensional Data")
-plt.xlabel("Features")
-plt.ylabel("Values")
-
-plt.show()
